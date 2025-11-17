@@ -52,7 +52,7 @@ if ($imageFile) {
 
             $this->addFlash('success', 'Property added successfully!');
 
-            return $this->redirectToRoute('app_property_index', [], Response::HTTP_SEE_OTHER);
+           return $this->redirectToRoute('app_admin');
         }
 
         return $this->render('property/new.html.twig', [
@@ -97,7 +97,8 @@ public function edit(Request $request, Property $property, EntityManagerInterfac
         $entityManager->flush();
 
         $this->addFlash('success', 'Property updated successfully!');
-        return $this->redirectToRoute('app_property_index');
+      return $this->redirectToRoute('app_admin');
+
     }
 
     return $this->render('property/edit.html.twig', [
@@ -115,6 +116,7 @@ public function edit(Request $request, Property $property, EntityManagerInterfac
         }
 
         $this->addFlash('success', 'Property deleted successfully!');
-        return $this->redirectToRoute('app_property_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_admin');
+
     }
 }
